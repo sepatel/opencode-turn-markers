@@ -9,6 +9,8 @@ each exchange in the OpenCode Desktop timeline:
 
 Everything is adjustable in **Settings → Turn markers**.
 
+![Scrolling through a session with turn markers: each question has a coloured stripe, and a side line runs from it to the end of its answer, alternating purple and orange](https://raw.githubusercontent.com/sepatel/opencode-turn-markers/main/assets/demo.gif)
+
 ![A session with turn markers: an orange line ends one exchange, and a purple line and stripe start the next question](https://raw.githubusercontent.com/sepatel/opencode-turn-markers/main/assets/after.png)
 
 <details>
