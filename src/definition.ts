@@ -15,6 +15,7 @@ export const definition = Plugin.define({
       "section.question": "Question",
       "section.text": "Text",
       "section.rail": "Side line",
+      "section.cliTheme": "App theme",
 
       "mode.title": "Apply in",
       "mode.description": "Which color schemes the markers show in.",
@@ -61,6 +62,10 @@ export const definition = Plugin.define({
       "railStrength.faint": "Faint",
       "railStrength.normal": "Normal",
       "railStrength.strong": "Strong",
+
+      "cliTheme.title": "Use the CLI's colours",
+      "cliTheme.description":
+        "Paint the whole app in the OpenCode CLI's dark palette: near-black surfaces, purple headings, orange bold and the CLI's code colours. Applies in dark mode; light mode only gets an easier-to-read code green. From opencode-cli-theme by Mehdi-afs.",
 
       "diag.title": "Diagnose turn markers",
       "diag.toast": "Turn markers diagnostics",

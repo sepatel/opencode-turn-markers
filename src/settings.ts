@@ -18,6 +18,7 @@ export interface Settings {
   // Undefined keeps the app's own text color.
   textColor?: string
   pendingTextColor?: string
+  cliTheme: boolean
 }
 
 export const defaults: Settings = {
@@ -29,6 +30,7 @@ export const defaults: Settings = {
   tint: "subtle",
   rail: true,
   railStrength: "normal",
+  cliTheme: false,
 }
 
 // Every field is optional and loosely typed, so a stored value from an older or newer version still decodes.
@@ -45,6 +47,7 @@ export const StoredSettings = Schema.Struct({
   railStrength: Schema.optional(Schema.String),
   textColor: Schema.optional(Schema.String),
   pendingTextColor: Schema.optional(Schema.String),
+  cliTheme: Schema.optional(Schema.Boolean),
 })
 
 export type Stored = typeof StoredSettings.Type
@@ -72,6 +75,7 @@ export function normalize(stored: Stored): Settings {
     railStrength: pick(strengths, stored.railStrength, defaults.railStrength),
     textColor: isColor(stored.textColor) ? stored.textColor : undefined,
     pendingTextColor: isColor(stored.pendingTextColor) ? stored.pendingTextColor : undefined,
+    cliTheme: stored.cliTheme ?? defaults.cliTheme,
   }
 }
 

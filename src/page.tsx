@@ -137,6 +137,17 @@ export function SettingsView() {
           </ui.SettingsRow>
         </Show>
       </ui.SettingsSection>
+
+      <ui.SettingsSection title={ctx.t("section.cliTheme")}>
+        <ui.SettingsRow id="cliTheme" title={ctx.t("cliTheme.title")} description={ctx.t("cliTheme.description")}>
+          <ui.Switch
+            label={ctx.t("cliTheme.title")}
+            hideLabel
+            checked={settings().cliTheme}
+            onChange={(value) => set("cliTheme", value)}
+          />
+        </ui.SettingsRow>
+      </ui.SettingsSection>
     </ui.SettingsLayout>
   )
 }
