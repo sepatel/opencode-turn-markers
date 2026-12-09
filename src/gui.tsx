@@ -1,5 +1,6 @@
 import { createEffect } from "solid-js"
 import { Command, Plugin, SettingsPage, Style } from "@opencode/plugin/gui"
+import { cliThemeCss } from "./cli-theme"
 import { buildCss } from "./css"
 import { definition } from "./definition"
 import { SettingsView } from "./page"
@@ -11,7 +12,7 @@ export default Plugin.define({
   setup(ctx) {
     const settings = () => normalize(ctx.stores.settings.value)
 
-    ctx.add(Style, () => buildCss(settings()))
+    ctx.add(Style, () => (settings().cliTheme ? `${cliThemeCss}\n${buildCss(settings())}` : buildCss(settings())))
 
     const tagger = createTagger({
       sessions: () => ctx.sessions.list(),
@@ -41,6 +42,7 @@ export default Plugin.define({
           "pendingTextColor",
           "rail",
           "railStrength",
+          "cliTheme",
         ].map((id) => ({ id, title: ctx.t(`${id}.title`), description: ctx.t(`${id}.description`) }))
       },
       render: () => <SettingsView />,
@@ -59,6 +61,7 @@ export default Plugin.define({
             `app version: ${ctx.app.version}`,
             `scheme: ${document.documentElement.getAttribute("data-color-scheme")} (applies in: ${current.mode})`,
             `colors: ${palette(current).join(", ")}`,
+            `cli theme: ${current.cliTheme ? "on" : "off"}`,
             `timeline rows: ${stats.rows}, tagged: ${stats.tagged}, sessions read: ${stats.sessions}`,
           ].join("\n"),
           duration: 30000,
