@@ -77,6 +77,8 @@ Then fully quit and reopen the Desktop app. If you installed from GitHub before 
 | Pending text | App default | Text colour of messages queued while the agent is still working |
 | Show side line | On | The line from each question to the end of its answer |
 | Strength | Normal | How visible the side line is |
+| Use the CLI's colours | Off | Paint the whole app in the OpenCode CLI's dark palette (see below) |
+| CLI colour tweaks | CLI defaults | Background, surface, text, heading, bold and code colours to override the CLI palette, shown when the switch above is on |
 
 **Reset to defaults** at the top of the page puts everything back.
 
@@ -84,9 +86,16 @@ Then fully quit and reopen the Desktop app. If you installed from GitHub before 
 in. On Linux and Windows, **Ctrl+Alt+[** and **Ctrl+Alt+]** go to the previous and next question, and **Ctrl+Alt+G**
 searches the questions you've sent. **Settings → Shortcuts** shows them on every platform and lets you change them.
 
-The default colours come from [opencode-cli-theme](https://github.com/Mehdi-afs/opencode-cli-theme), which brings the
-OpenCode CLI's palette to the Desktop app, so the two look right together. The screenshots above use the app's default
-theme.
+The default colours come from the OpenCode CLI's palette, so they look right with **Use the CLI's colours**. That
+switch paints the whole app like the terminal: near-black surfaces, near-white text, purple headings, orange bold, green
+inline code and the CLI's code colours. It applies in dark mode; light mode only gets a darker code green that's easier
+to read. Six of its colours can be tweaked under **App theme** while the switch is on: background, raised surface,
+text, headings and keywords, bold and numbers, and inline code and strings. Leave a field empty to keep the CLI's
+colour. The screenshots above use the app's default theme.
+
+The CLI colours are ported from [opencode-cli-theme](https://github.com/Mehdi-afs/opencode-cli-theme) by Mehdi-afs
+(MIT licence, reproduced in [LICENSE](https://github.com/sepatel/opencode-turn-markers/blob/main/LICENSE)). If you
+have that plugin installed too, the two apply the same colours, so you can remove it once this switch is on.
 
 ## Troubleshooting
 
@@ -100,7 +109,7 @@ theme.
 
 ## Compatibility
 
-Tested with OpenCode Desktop 2.3.0 on Linux. It uses the Desktop's GUI plugin API, which OpenCode marks as
+Tested with OpenCode Desktop 2.3.0 and 2.4.5 on Linux. It uses the Desktop's GUI plugin API, which OpenCode marks as
 experimental, and styles the timeline's internal markup, which can change between releases.
 
 It doesn't apply to the web interface opened with `opencode pair`, which doesn't load Desktop plugins.

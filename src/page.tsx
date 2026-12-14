@@ -137,6 +137,37 @@ export function SettingsView() {
           </ui.SettingsRow>
         </Show>
       </ui.SettingsSection>
+
+      <ui.SettingsSection title={ctx.t("section.cliTheme")}>
+        <ui.SettingsRow id="cliTheme" title={ctx.t("cliTheme.title")} description={ctx.t("cliTheme.description")}>
+          <ui.Switch
+            label={ctx.t("cliTheme.title")}
+            hideLabel
+            checked={settings().cliTheme}
+            onChange={(value) => set("cliTheme", value)}
+          />
+        </ui.SettingsRow>
+        <Show when={settings().cliTheme}>
+          <ui.SettingsRow id="cliBackground" title={ctx.t("cliBackground.title")} description={ctx.t("cliBackground.description")}>
+            <ColorInput label={ctx.t("cliBackground.title")} value={store.value.cliBackground ?? ""} onInput={(value) => set("cliBackground", value)} placeholder="#0a0a0a" />
+          </ui.SettingsRow>
+          <ui.SettingsRow id="cliSurface" title={ctx.t("cliSurface.title")} description={ctx.t("cliSurface.description")}>
+            <ColorInput label={ctx.t("cliSurface.title")} value={store.value.cliSurface ?? ""} onInput={(value) => set("cliSurface", value)} placeholder="#141414" />
+          </ui.SettingsRow>
+          <ui.SettingsRow id="cliText" title={ctx.t("cliText.title")} description={ctx.t("cliText.description")}>
+            <ColorInput label={ctx.t("cliText.title")} value={store.value.cliText ?? ""} onInput={(value) => set("cliText", value)} placeholder="#eeeeee" />
+          </ui.SettingsRow>
+          <ui.SettingsRow id="cliHeading" title={ctx.t("cliHeading.title")} description={ctx.t("cliHeading.description")}>
+            <ColorInput label={ctx.t("cliHeading.title")} value={store.value.cliHeading ?? ""} onInput={(value) => set("cliHeading", value)} placeholder="#9d7cd8" />
+          </ui.SettingsRow>
+          <ui.SettingsRow id="cliBold" title={ctx.t("cliBold.title")} description={ctx.t("cliBold.description")}>
+            <ColorInput label={ctx.t("cliBold.title")} value={store.value.cliBold ?? ""} onInput={(value) => set("cliBold", value)} placeholder="#f5a742" />
+          </ui.SettingsRow>
+          <ui.SettingsRow id="cliCode" title={ctx.t("cliCode.title")} description={ctx.t("cliCode.description")}>
+            <ColorInput label={ctx.t("cliCode.title")} value={store.value.cliCode ?? ""} onInput={(value) => set("cliCode", value)} placeholder="#7fd88f" />
+          </ui.SettingsRow>
+        </Show>
+      </ui.SettingsSection>
     </ui.SettingsLayout>
   )
 }

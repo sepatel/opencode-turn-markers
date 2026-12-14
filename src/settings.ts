@@ -18,6 +18,14 @@ export interface Settings {
   // Undefined keeps the app's own text color.
   textColor?: string
   pendingTextColor?: string
+  cliTheme: boolean
+  // CLI palette overrides. Undefined keeps the CLI's own colour.
+  cliBackground?: string
+  cliSurface?: string
+  cliText?: string
+  cliHeading?: string
+  cliBold?: string
+  cliCode?: string
 }
 
 export const defaults: Settings = {
@@ -29,6 +37,7 @@ export const defaults: Settings = {
   tint: "subtle",
   rail: true,
   railStrength: "normal",
+  cliTheme: false,
 }
 
 // Every field is optional and loosely typed, so a stored value from an older or newer version still decodes.
@@ -45,6 +54,13 @@ export const StoredSettings = Schema.Struct({
   railStrength: Schema.optional(Schema.String),
   textColor: Schema.optional(Schema.String),
   pendingTextColor: Schema.optional(Schema.String),
+  cliTheme: Schema.optional(Schema.Boolean),
+  cliBackground: Schema.optional(Schema.String),
+  cliSurface: Schema.optional(Schema.String),
+  cliText: Schema.optional(Schema.String),
+  cliHeading: Schema.optional(Schema.String),
+  cliBold: Schema.optional(Schema.String),
+  cliCode: Schema.optional(Schema.String),
 })
 
 export type Stored = typeof StoredSettings.Type
@@ -72,6 +88,13 @@ export function normalize(stored: Stored): Settings {
     railStrength: pick(strengths, stored.railStrength, defaults.railStrength),
     textColor: isColor(stored.textColor) ? stored.textColor : undefined,
     pendingTextColor: isColor(stored.pendingTextColor) ? stored.pendingTextColor : undefined,
+    cliTheme: stored.cliTheme ?? defaults.cliTheme,
+    cliBackground: isColor(stored.cliBackground) ? stored.cliBackground : undefined,
+    cliSurface: isColor(stored.cliSurface) ? stored.cliSurface : undefined,
+    cliText: isColor(stored.cliText) ? stored.cliText : undefined,
+    cliHeading: isColor(stored.cliHeading) ? stored.cliHeading : undefined,
+    cliBold: isColor(stored.cliBold) ? stored.cliBold : undefined,
+    cliCode: isColor(stored.cliCode) ? stored.cliCode : undefined,
   }
 }
 
