@@ -78,6 +78,7 @@ Then fully quit and reopen the Desktop app. If you installed from GitHub before 
 | Show side line | On | The line from each question to the end of its answer |
 | Strength | Normal | How visible the side line is |
 | Use the CLI's colours | Off | Paint the whole app in the OpenCode CLI's dark palette (see below) |
+| CLI colour tweaks | CLI defaults | Background, surface, text, heading, bold and code colours to override the CLI palette, shown when the switch above is on |
 
 **Reset to defaults** at the top of the page puts everything back.
 
@@ -88,7 +89,9 @@ searches the questions you've sent. **Settings → Shortcuts** shows them on eve
 The default colours come from the OpenCode CLI's palette, so they look right with **Use the CLI's colours**. That
 switch paints the whole app like the terminal: near-black surfaces, near-white text, purple headings, orange bold, green
 inline code and the CLI's code colours. It applies in dark mode; light mode only gets a darker code green that's easier
-to read. The screenshots above use the app's default theme.
+to read. Six of its colours can be tweaked under **App theme** while the switch is on: background, raised surface,
+text, headings and keywords, bold and numbers, and inline code and strings. Leave a field empty to keep the CLI's
+colour. The screenshots above use the app's default theme.
 
 The CLI colours are ported from [opencode-cli-theme](https://github.com/Mehdi-afs/opencode-cli-theme) by Mehdi-afs
 (MIT licence, reproduced in [LICENSE](https://github.com/sepatel/opencode-turn-markers/blob/main/LICENSE)). If you

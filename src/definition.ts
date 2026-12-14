@@ -63,6 +63,19 @@ export const definition = Plugin.define({
       "railStrength.normal": "Normal",
       "railStrength.strong": "Strong",
 
+      "cliBackground.title": "Background",
+      "cliBackground.description": "Dark-mode base background. Leave empty for the CLI's #0a0a0a.",
+      "cliSurface.title": "Raised surface",
+      "cliSurface.description": "Dark-mode raised surfaces, such as panels and menus. Leave empty for the CLI's #141414.",
+      "cliText.title": "Text",
+      "cliText.description": "Dark-mode body text. Leave empty for the CLI's #eeeeee.",
+      "cliHeading.title": "Headings & keywords",
+      "cliHeading.description": "Markdown headings and code keywords. Leave empty for the CLI's purple #9d7cd8.",
+      "cliBold.title": "Bold & numbers",
+      "cliBold.description": "Bold text and code numbers. Leave empty for the CLI's orange #f5a742.",
+      "cliCode.title": "Inline code & strings",
+      "cliCode.description": "Inline code and code strings. Leave empty for the CLI's green #7fd88f.",
+
       "cliTheme.title": "Use the CLI's colours",
       "cliTheme.description":
         "Paint the whole app in the OpenCode CLI's dark palette: near-black surfaces, purple headings, orange bold and the CLI's code colours. Applies in dark mode; light mode only gets an easier-to-read code green. From opencode-cli-theme by Mehdi-afs.",

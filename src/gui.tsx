@@ -1,6 +1,6 @@
 import { createEffect } from "solid-js"
 import { Command, Plugin, SettingsPage, Style } from "@opencode/plugin/gui"
-import { cliThemeCss } from "./cli-theme"
+import { cliThemeCss, cliThemeOverrides } from "./cli-theme"
 import { buildCss } from "./css"
 import { definition } from "./definition"
 import { SettingsView } from "./page"
@@ -12,7 +12,11 @@ export default Plugin.define({
   setup(ctx) {
     const settings = () => normalize(ctx.stores.settings.value)
 
-    ctx.add(Style, () => (settings().cliTheme ? `${cliThemeCss}\n${buildCss(settings())}` : buildCss(settings())))
+    ctx.add(Style, () => {
+      const current = settings()
+      if (!current.cliTheme) return buildCss(current)
+      return [cliThemeCss, cliThemeOverrides(current), buildCss(current)].filter(Boolean).join("\n")
+    })
 
     const tagger = createTagger({
       sessions: () => ctx.sessions.list(),
@@ -43,6 +47,12 @@ export default Plugin.define({
           "rail",
           "railStrength",
           "cliTheme",
+          "cliBackground",
+          "cliSurface",
+          "cliText",
+          "cliHeading",
+          "cliBold",
+          "cliCode",
         ].map((id) => ({ id, title: ctx.t(`${id}.title`), description: ctx.t(`${id}.description`) }))
       },
       render: () => <SettingsView />,

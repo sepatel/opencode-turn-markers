@@ -1,3 +1,5 @@
+import type { Settings } from "./settings"
+
 // Ported from opencode-cli-theme by Mehdi (https://github.com/Mehdi-afs/opencode-cli-theme), MIT License,
 // Copyright (c) 2026 Mehdi (Mehdi-afs). The notice is reproduced in LICENSE. The palette is the OpenCode CLI's
 // v2 dark theme, packages/tui/src/theme/assets/v2/opencode.json in anomalyco/opencode.
@@ -126,3 +128,36 @@ const light = [
 ]
 
 export const cliThemeCss = [...dark, ...light].join("\n")
+
+// Optional tweaks on top of the CLI palette. Each field, when set, replaces one group of colours; empty fields
+// keep the ported defaults above. Scoped to dark, like the rest of the palette.
+export function cliThemeOverrides(settings: Settings): string {
+  const dark = ':root[data-color-scheme="dark"]'
+  const markdown = `${dark} [data-component="markdown"]`
+  const code = `${markdown} [data-component="markdown-code"]`
+  const rules: string[] = []
+
+  if (settings.cliBackground) rules.push(`${dark} { --v2-background-bg-base: ${settings.cliBackground} !important; }`)
+  if (settings.cliSurface) rules.push(`${dark} { --v2-background-bg-layer-01: ${settings.cliSurface} !important; }`)
+  if (settings.cliText) rules.push(`${dark} { --v2-text-text-base: ${settings.cliText} !important; }`)
+  if (settings.cliHeading) {
+    rules.push(
+      `${markdown} h1, ${markdown} h2, ${markdown} h3, ${markdown} h4, ${markdown} h5, ${markdown} h6 { color: ${settings.cliHeading} !important; }`,
+      `${code} { --hls-keyword: ${settings.cliHeading} !important; }`,
+    )
+  }
+  if (settings.cliBold) {
+    rules.push(
+      `${markdown} strong, ${markdown} b { color: ${settings.cliBold} !important; }`,
+      `${code} { --hls-number: ${settings.cliBold} !important; }`,
+    )
+  }
+  if (settings.cliCode) {
+    rules.push(
+      `${markdown} :not(pre) > code { color: ${settings.cliCode} !important; }`,
+      `${code} { --hls-string: ${settings.cliCode} !important; }`,
+    )
+  }
+
+  return rules.join("\n")
+}
