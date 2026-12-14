@@ -81,6 +81,10 @@ Then fully quit and reopen the Desktop app. If you installed from GitHub before 
 
 **Reset to defaults** at the top of the page puts everything back.
 
+**Tip:** Desktop has its own shortcuts for moving between questions, and the colours show which exchange you land
+in. On Linux and Windows, **Ctrl+Alt+[** and **Ctrl+Alt+]** go to the previous and next question, and **Ctrl+Alt+G**
+searches the questions you've sent. **Settings → Shortcuts** shows them on every platform and lets you change them.
+
 The default colours come from the OpenCode CLI's palette, so they look right with **Use the CLI's colours**. That
 switch paints the whole app like the terminal: near-black surfaces, near-white text, purple headings, orange bold, green
 inline code and the CLI's code colours. It applies in dark mode; light mode only gets a darker code green that's easier
