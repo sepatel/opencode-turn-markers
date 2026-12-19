@@ -19,11 +19,29 @@ export default Plugin.define({
     })
 
     const tagger = createTagger({
-      sessions: () => ctx.sessions.list(),
+      sessions: () => {
+        const open = ctx.sessions.list()
+        const current = ctx.sessions.current()
+        return current && !open.some((ref) => ref.key === current.key) ? [...open, current] : open
+      },
       colors: () => palette(settings()).length,
     })
     createEffect(() => {
       palette(settings())
+      tagger.schedule()
+    })
+    // Rows can render before their starter reaches the message list, and the list can sync after the DOM settles,
+    // when no mutation fires. Re-tag whenever any open session's list changes.
+    createEffect(() => {
+      for (const ref of ctx.sessions.list()) {
+        try {
+          const list = ref.server.data.session.message.list(ref.id)
+          void list.length
+          void list[list.length - 1]?.id
+        } catch {
+          // Not synced yet; the DOM observer still tags rows as they appear.
+        }
+      }
       tagger.schedule()
     })
 

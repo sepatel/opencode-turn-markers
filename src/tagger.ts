@@ -9,11 +9,6 @@ const rowSelector = "[data-timeline-row][data-message-id]"
 // Message types that start an exchange in the timeline.
 const starters = new Set(["user", "shell"])
 
-interface Cached {
-  list: readonly { id: string; type: string }[]
-  length: number
-  numbers: Map<string, number>
-}
 
 export interface TagStats {
   rows: number
@@ -21,21 +16,19 @@ export interface TagStats {
   sessions: number
 }
 
+// Number the exchanges a message list starts, in list order. The list is in timeline order, so following it
+// keeps each turn's parity even when message ids do not sort chronologically (queued, forked or retried prompts).
+export function starterNumbers(list: readonly { id: string; type: string }[]): Map<string, number> {
+  const ids = list.filter((message) => starters.has(message.type)).map((message) => message.id)
+  return new Map(ids.map((id, n) => [id, n]))
+}
+
 export function createTagger(input: { sessions: () => readonly SessionRef[]; colors: () => number }) {
-  const cache = new Map<string, Cached>()
   let frame = 0
   let stats: TagStats = { rows: 0, tagged: 0, sessions: 0 }
 
   function exchangeNumbers(ref: SessionRef): Map<string, number> {
-    const list = ref.server.data.session.message.list(ref.id)
-    const hit = cache.get(ref.key)
-    if (hit && hit.list === list && hit.length === list.length) return hit.numbers
-    const ids = list.filter((message) => starters.has(message.type)).map((message) => message.id)
-    // Message ids sort chronologically as strings.
-    ids.sort()
-    const numbers = new Map(ids.map((id, n) => [id, n]))
-    cache.set(ref.key, { list, length: list.length, numbers })
-    return numbers
+    return starterNumbers(ref.server.data.session.message.list(ref.id))
   }
 
   function tag() {
@@ -82,6 +75,8 @@ export function createTagger(input: { sessions: () => readonly SessionRef[]; col
     attributes: true,
     attributeFilter: ["data-message-id"],
   })
+  // Virtualised rows are recycled on scroll, sometimes without the attribute changing in a way the observer sees.
+  document.addEventListener("scroll", schedule, { capture: true, passive: true })
   schedule()
 
   return {
@@ -89,6 +84,7 @@ export function createTagger(input: { sessions: () => readonly SessionRef[]; col
     stats: () => stats,
     dispose() {
       observer.disconnect()
+      document.removeEventListener("scroll", schedule, { capture: true })
       if (frame) cancelAnimationFrame(frame)
       document.querySelectorAll(`[${attribute}]`).forEach((row) => row.removeAttribute(attribute))
     },
