@@ -22,7 +22,8 @@ Everything is adjustable in **Settings → Turn markers**.
 
 ## Install
 
-Needs OpenCode Desktop 2.3 or newer. Check that the `opencode` command is 2.x too with `opencode --version`; the 1.x
+Needs the Electron-based OpenCode Desktop app, version 2.3 to 2.5. Desktop 2.6 and newer is the Rune rewrite and
+can't run this plugin yet — see Compatibility. Check that the `opencode` command is 2.x too with `opencode --version`; the 1.x
 command is `opencode plugin <package>`, and it can't install Desktop plugins. If yours is 1.x, install the 2.x command
 following the [OpenCode install guide](https://opencode.ai/docs/#cli) (on Windows, `npm install -g @opencode/cli`), or
 use the config method below.
@@ -109,8 +110,13 @@ have that plugin installed too, the two apply the same colours, so you can remov
 
 ## Compatibility
 
-Tested with OpenCode Desktop 2.3.0 and 2.4.5 on Linux. It uses the Desktop's GUI plugin API, which OpenCode marks as
-experimental, and styles the timeline's internal markup, which can change between releases.
+Needs the Electron-based Desktop app, version **2.3 to 2.5**. Desktop 2.6 and newer is a native rewrite (Rune) that
+doesn't support this kind of plugin, so Turn Markers won't load there. On 2.6+, a custom Desktop theme can tint user
+bubbles a single colour — see [this comment on anomalyco/opencode#60169](https://github.com/anomalyco/opencode/issues/60169#issuecomment-7839687109) —
+but it can't do alternating colours or side lines. A Rune port is planned once its plugin API grows a styling hook.
+
+Tested with OpenCode Desktop 2.3.0, 2.4.5 and 2.4.6 on Linux. It uses the Desktop's GUI plugin API, which OpenCode marks
+as experimental, and styles the timeline's internal markup, which can change between releases.
 
 It doesn't apply to the web interface opened with `opencode pair`, which doesn't load Desktop plugins.
 
