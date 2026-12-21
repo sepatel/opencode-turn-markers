@@ -161,6 +161,7 @@ module.exports = plugin.defineWindow((ctx) => {
     const Store = ctx.GetService("Store");
     const Dialog = ctx.GetService("Dialog");
     const Commands = ctx.GetService("Commands");
+    const Toast = ctx.GetService("Toast");
 
     ctx.AddTheme({
         id: "cli",
@@ -262,5 +263,18 @@ module.exports = plugin.defineWindow((ctx) => {
         id: "apply-cli-theme",
         title: "Turn Markers: Choose the CLI theme in Appearance",
         run: () => Commands.Run("settings"),
+    });
+
+    // Temporary diagnostic (remove once the theme is confirmed working).
+    ctx.AddCommand({
+        id: "diagnose-theme",
+        title: "Turn Markers: Diagnose theme colours",
+        run: () => {
+            const t = Theme.Current();
+            Toast.Info(
+                "Theme diagnosis",
+                `${JSON.stringify(t)} bg-base=${Theme.Resolve("bg-base")} text=${Theme.Resolve("text")} accent=${Theme.Resolve("accent")} heading=${Theme.Resolve("markdown-heading")}`,
+            );
+        },
     });
 });
