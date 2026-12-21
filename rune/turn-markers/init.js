@@ -62,11 +62,11 @@ module.exports = plugin.defineWindow((ctx) => {
                             },
                             [
                                 ui.box({ w: 4, fill: index % 2 === 0 ? PURPLE : ORANGE, radius: 2 }),
-                                ui.col({ grow: true, gap: 3 }, [
+                                ui.col({ grow: 1, gap: 3 }, [
                                     ui.text(turn.text || "(empty message)", {
                                         size: 13,
                                         maxLines: 2,
-                                        color: isActive ? "#ffffff" : undefined,
+                                        color: isActive ? ui.hex("#ffffff") : undefined,
                                     }),
                                     ui.text(when(turn.timestamp), { size: 11, color: "text-weak" }),
                                 ]),
